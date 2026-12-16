@@ -131,3 +131,6 @@ set dotenv-command := [
 print(f"BAZ={random.random()}")
 '
 """]
+
+set dry-run := "recipes"
+set dry-run := 'all'
