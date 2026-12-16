@@ -117,7 +117,7 @@ syn region justRecipeAttributes
    \ contains=justRecipeAttr,justRecipeAttrSep,justRecipeAttrArgsGeneric,justRecipeAttrArgError,justRecipeAttrValueShort,justArgRecipeAttrName
 
 syn keyword justRecipeAttr
-   \ android cache confirm continue default doc dragonfly env exit-message extension freebsd group linux macos metadata netbsd no-cd no-exit-message no-quiet openbsd parallel positional-arguments private script shell timestamp unix windows working-directory
+   \ android cache confirm continue default doc dotenv dragonfly env exit-message extension freebsd group linux macos metadata netbsd no-cd no-exit-message no-quiet openbsd parallel positional-arguments private script shell timestamp unix windows working-directory
    \ contained
 syn match justRecipeAttrSep ',' contained
 syn match justRecipeAttrValueShort '\v:%(\_s|\\\n)*' transparent contained
