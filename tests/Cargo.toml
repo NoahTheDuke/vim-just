@@ -13,12 +13,12 @@ get_unwrap = "warn"
 used_underscore_binding = "deny"
 
 [dependencies]
-ctrlc        = "3.5.2"
-fancy-regex  = "0.20.2"
-rand         = "0.10.4"
+ctrlc        = "3.5.4"
+fancy-regex  = "0.21.0"
+rand         = "0.10.5"
 rayon        = "1.12.0"
 rustix       = { version = "1.1.6", features = ["process"] }
-serde        = { version = "1.0.229", features = ["derive"] }
+serde        = { version = "1.0.230", features = ["derive"] }
 serde_yaml2  = "0.1.3"
-similar      = "3.2.1"
+similar      = "3.3.0"
 tempfile     = "3.27.0"
