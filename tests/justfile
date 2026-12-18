@@ -5,6 +5,7 @@ set fallback
 cases_invalid_justfiles := """
   comment
   deprecated_obsolete
+  dotenv
   invalid
   mod
   set
