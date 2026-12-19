@@ -51,6 +51,19 @@ list_mixed := [ "foo"\
 "quux",
   "a", "b", "c", ]
 
+list_with_comments := [
+  # comment
+  "foo", #comment
+  "bar",#comment \
+  "baz"
+]
+fstring_with_list_with_comments := f"foo  {{[
+  # comment
+  'b', #comment
+  'a', #comment \
+  'r'
+]}}"
+
 # === User-defined functions ===
 hello(name) := f"Hello, {{ name }}!"
 greet (name) := "Hi, " + name + "!"

@@ -108,3 +108,38 @@ version_str <span class="Operator">:=</span> <span class="Function">just_version
 
 <span class="Statement">set</span> <span class="Keyword">lazy</span>
 <span class="Statement">eager</span> not_lazy <span class="Operator">:=</span> <span class="Special">`echo not lazy`</span>
+
+comments_in_parens <span class="Operator">:=</span> (<span class="String">"a"</span> <span class="Comment">#foo</span>
+  <span class="Operator">+</span> <span class="String">"b"</span>)
+comments_in_fstring <span class="Operator">:=</span> <span class="String">f"foo </span><span class="Delimiter">{{</span><span class="String">"bar"</span><span class="Normal"> </span><span class="Comment">#bar</span>
+<span class="Delimiter">}}</span><span class="String">"</span>
+comments_in_paren_in_fstring <span class="Operator">:=</span> <span class="String">f'foo </span><span class="Delimiter">{{</span>
+<span class="Normal">  </span><span class="String">"b"</span><span class="Normal"> </span><span class="Operator">+</span><span class="Normal"> (</span>
+<span class="Normal">  </span><span class="String">"a"</span><span class="Normal"> </span><span class="Comment">#comment</span>
+<span class="Normal">   </span><span class="Operator">+</span><span class="Normal"> </span><span class="String">"r"</span>
+<span class="Normal">)</span><span class="Delimiter">}}</span><span class="String">'</span>
+
+comments_in_function_call <span class="Operator">:=</span> <span class="Function">replace</span>(
+  <span class="Comment"># comment</span>
+  <span class="String">'bar'</span>,
+  <span class="String">'r'</span>, <span class="Comment">#comment \</span>
+  <span class="String">'z'</span> <span class="Comment"># comment</span>
+)
+comments_in_function_call_in_fstring <span class="Operator">:=</span> <span class="String">f'foo </span><span class="Delimiter">{{</span><span class="Function">replace</span><span class="Normal">(</span>
+<span class="Normal">  </span><span class="Comment"># comment</span>
+<span class="Normal">  </span><span class="String">'bar'</span><span class="Normal">,</span>
+<span class="Normal">  </span><span class="String">'r'</span><span class="Normal">, </span><span class="Comment">#comment \</span>
+<span class="Normal">  </span><span class="String">'z'</span><span class="Normal"> </span><span class="Comment"># comment</span>
+<span class="Normal">)</span><span class="Delimiter">}}</span><span class="String">'</span>
+
+comments_in_conditional <span class="Operator">:=</span> <span class="Conditional">if</span> <span class="String">"true"</span> <span class="Conditional">==</span> <span class="String">"true"</span> {
+  <span class="Comment"># comment</span>
+  <span class="String">"foo"</span>
+} <span class="Conditional">else</span> {
+  <span class="String">"foo"</span> <span class="Comment"># foo</span>
+}
+comments_in_conditional_in_fstring <span class="Operator">:=</span> <span class="String">f'just </span><span class="Delimiter">{{</span><span class="Conditional">if</span><span class="Normal"> </span><span class="String">"true"</span><span class="Normal"> </span><span class="Conditional">==</span><span class="Normal"> </span><span class="String">'true'</span><span class="Normal"> {</span>
+<span class="Normal">  </span><span class="Comment">#comment</span>
+<span class="Normal">  </span><span class="Identifier">version_str</span>
+<span class="Normal">} </span><span class="Conditional">else</span><span class="Normal"> {</span>
+<span class="Normal">  </span><span class="String">''</span><span class="Normal">}</span><span class="Delimiter">}}</span><span class="String">'</span>

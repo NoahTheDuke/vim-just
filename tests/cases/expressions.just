@@ -108,3 +108,38 @@ version_str := just_version()
 
 set lazy
 eager not_lazy := `echo not lazy`
+
+comments_in_parens := ("a" #foo
+  + "b")
+comments_in_fstring := f"foo {{"bar" #bar
+}}"
+comments_in_paren_in_fstring := f'foo {{
+  "b" + (
+  "a" #comment
+   + "r"
+)}}'
+
+comments_in_function_call := replace(
+  # comment
+  'bar',
+  'r', #comment \
+  'z' # comment
+)
+comments_in_function_call_in_fstring := f'foo {{replace(
+  # comment
+  'bar',
+  'r', #comment \
+  'z' # comment
+)}}'
+
+comments_in_conditional := if "true" == "true" {
+  # comment
+  "foo"
+} else {
+  "foo" # foo
+}
+comments_in_conditional_in_fstring := f'just {{if "true" == 'true' {
+  #comment
+  version_str
+} else {
+  ''}}}'

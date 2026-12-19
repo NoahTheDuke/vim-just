@@ -353,7 +353,7 @@ syn region justShellExpandDefault
 syn match justDollarEscape '\V$$' contained
 syn match justDollarEscapeSplit '\v\$%(\\\n\s*)*\$' contained
 
-syn cluster justExprBase contains=@justAllStrings,@justBuiltInFunctions,justConditional,justConditionalOperator,justOperator,justConstant
+syn cluster justExprBase contains=@justAllStrings,@justBuiltInFunctions,justConditional,justConditionalOperator,justOperator,justConstant,justComment
 syn cluster justExpr contains=@justExprBase,justExprParen,justConditionalBraces,justReplaceRegex,justList
 syn cluster justExprInInterp contains=@justExprBase,justName,justExprParenInInterp,justConditionalBracesInInterp,justReplaceRegexInInterp,justListInInterp
 
