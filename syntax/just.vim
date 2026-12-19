@@ -72,10 +72,10 @@ syn cluster justStringLiterals
 syn cluster justAllStrings contains=justBacktick,justFStringRaw,justFString,@justStringLiterals
 
 syn match justRegexReplacement
-   \ /\v,%(\_s|\\\n)*%('\_[^']*'|'''%(\_.%(''')@!)*\_.?''')%(\_s|\\\n)*%(,%(\_s|\\\n)*)?\)/me=e-1
+   \ /\v,%(\_s|%(\\|#.*)\n)*%('\_[^']*'|'''%(\_.%(''')@!)*\_.?''')%(\_s|%(\\|#.*)\n)*%(,%(\_s|%(\\|#.*)\n)*)?\)/me=e-1
    \ transparent contained contains=@justExpr,@justStringsWithRegexCapture
 syn match justRegexReplacement
-   \ /\v,%(\_s|\\\n)*%("%(\_[^"]|\\")*"|"""%(\_.%(""")@!)*\_.?""")%(\_s|\\\n)*%(,%(\_s|\\\n)*)?\)/me=e-1
+   \ /\v,%(\_s|%(\\|#.*)\n)*%("%(\_[^"]|\\")*"|"""%(\_.%(""")@!)*\_.?""")%(\_s|%(\\|#.*)\n)*%(,%(\_s|%(\\|#.*)\n)*)?\)/me=e-1
    \ transparent contained contains=@justExpr,@justStringsWithRegexCapture
 
 syn region justRawStrRegexRepl start=/\v'/ end=/'/ contained contains=justRegexCapture,justDollarEscape

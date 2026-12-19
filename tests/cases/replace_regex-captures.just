@@ -46,6 +46,20 @@ foo10 := replace_regex("_abcdef",
 
 foo11 := replace_regex(HEX, '\d+', "$$$$1")
 
+foo12 := replace_regex(HEX,
+  '(\D+)',
+  "_${1}_" # comment
+)
+foo13 := replace_regex(HEX, '(\D+)', #comment \
+  #comment
+ "_ $1 _" #
+)
+foo14 := replace_regex(
+  "foo", # comment
+  "f(.+)", #
+  "F$1", # comment
+)
+
 not_a_replacement := 'test $1 test '
 not_a_replacement_2 := "test $Abc_ test"
 
@@ -55,7 +69,12 @@ not_a_regex := replace('Foo Bar', ' ', '$1')
 replacement_conditional := replace_regex('123456789', '([2468])', if "$1" == "$2" { '$1_' } else { '_${1}_' })
 replacement_nested_func := replace_regex('987654321', '([13579])', trim_start(' $1 '))
 replacement_split := replace_regex('012034', '(?P<capture>[1-9]+)', "!$cap" + 'ture' + '$captu' / "re")
+replacement_f_string := replace_regex("123", '([2468])', f' $1 {{ "${1}" }} ')
 
 replacement_in_interp:
 	echo '{{replace_regex('A b c d', '\s(\w)', '1$1')}}'
+	echo '{{replace_regex('A b c d', '\s(\w)',
+	  # comment
+	  '1$1' # comment \
+	)}}'
 	echo {{replace_regex(replacement_conditional, '(\d+)', foo3)}}
