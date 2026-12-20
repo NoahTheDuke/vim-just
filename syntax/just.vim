@@ -359,9 +359,14 @@ syn cluster justExprInInterp contains=@justExprBase,justName,justExprParenInInte
 
 syn cluster justExprFunc contains=@justBuiltInFunctions,justReplaceRegex,justExprParen
 
-syn match justImport /\v^import%(%(\s|\\\n)*\?|%(\s|\\\n)+%(x?['"])@=)/ transparent
-   \ contains=justImportStatement,justOptionalFile
+syn match justImport /\v^import%(%(\s|\\\n)*\?%(\s|\\\n)*|%(\s|\\\n)+)%(glob%(\s|\\\n)*['"]@=|%(x?['"])@=)/ transparent
+   \ contains=justImportStatement,justOptionalFile,justImportGlob
 syn match justImportStatement '^import' contained
+
+syn keyword justImportGlob glob
+   \ contained
+
+syn match justImportGlobError /\v^import%(%(\s|\\\n)*\?%(\s|\\\n)*|%(\s|\\\n)+)glob%(\s|\\\n)+x/
 
 syn match justModule /\v^mod%(%(\s|\\\n)*\?)?%(\s|\\\n)+\h\k*\s*%($|%(\s|\\\n)*%(x?['"]|#)@=)/
    \ transparent contains=justModStatement,justName,justOptionalFile
@@ -409,6 +414,8 @@ hi def link justEager                            Statement
 hi def link justExport                           Statement
 hi def link justFString                          String
 hi def link justFStringRaw                       String
+hi def link justImportGlob                       StorageClass
+hi def link justImportGlobError                  Error
 hi def link justImportStatement                  Include
 hi def link justIndentError                      Error
 hi def link justInterpError                      Error

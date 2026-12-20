@@ -1,6 +1,19 @@
 set unstable
 set lists
 
+import glob "./scr*.just"
+import? glob 'foo/*.just'
+
+import ? \
+  glob \
+  "foo/*.just"
+
+import\
+glob\
+"""reci*simple.just"""
+
+import?glob'foo/*.just'
+
 foo := 'foo' && '' || 'foo'
 fdfind := which('fd') || require('fdfind')
 

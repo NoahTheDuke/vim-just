@@ -8,3 +8,6 @@ import ?	"""
 
 import? x'${FOOOOOOOOO:-.}/foo.just'
 import x"${FOOOOOOOOO:-.}/expressions.just"
+
+import?'foo.just'
+import?x"${FOOOOOOOO:-foo}.just"

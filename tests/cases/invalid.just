@@ -1,3 +1,6 @@
+import glob x'foo/*.just'
+import? glob x"foo/*.just"
+
 mod -invalid-mod
 
 set shell
