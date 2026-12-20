@@ -1,8 +1,8 @@
 " Vim syntax file
-" Language:	Justfile
-" Maintainer:	Naomi Bogart <noah.bogart@hey.com>
-" URL:		https://github.com/NoahTheDuke/vim-just.git
-" Last Change:	2026 Aug 07
+" Language:    Justfile
+" Maintainer:  Naomi Bogart <noah.bogart@hey.com>
+" URL:         https://github.com/NoahTheDuke/vim-just.git
+" Last Change: 2026 Aug 07
 
 if exists('b:current_syntax')
   finish

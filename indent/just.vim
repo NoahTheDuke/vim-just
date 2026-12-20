@@ -1,8 +1,8 @@
 " Vim indent file
-" Language:	Justfile
-" Maintainer:	Naomi Bogart <noah.bogart@hey.com>
-" URL:		https://github.com/NoahTheDuke/vim-just.git
-" Last Change:	2024 Jan 25
+" Language:    Justfile
+" Maintainer:  Naomi Bogart <noah.bogart@hey.com>
+" URL:         https://github.com/NoahTheDuke/vim-just.git
+" Last Change: 2024 Jan 25
 
 " Only load this indent file when no other was loaded yet.
 if exists("b:did_indent")

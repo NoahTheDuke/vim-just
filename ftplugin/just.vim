@@ -1,8 +1,8 @@
 " Vim ftplugin file
-" Language:	Justfile
-" Maintainer:	Naomi Bogart <noah.bogart@hey.com>
-" URL:		https://github.com/NoahTheDuke/vim-just.git
-" Last Change:	2023 Jul 08
+" Language:    Justfile
+" Maintainer:  Naomi Bogart <noah.bogart@hey.com>
+" URL:         https://github.com/NoahTheDuke/vim-just.git
+" Last Change: 2023 Jul 08
 
 " Only do this when not done yet for this buffer
 if exists("b:did_ftplugin")
