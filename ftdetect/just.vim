@@ -2,7 +2,7 @@
 " Language:    Justfile
 " Maintainer:  Naomi Bogart <noah.bogart@hey.com>
 " URL:         https://github.com/NoahTheDuke/vim-just.git
-" Last Change: 2024 May 30
+" Last Change: 2026 Dec 20
 
 if !has("nvim-0.8")
   au BufNewFile,BufRead \c{,*.}justfile,\c*.just  setfiletype just

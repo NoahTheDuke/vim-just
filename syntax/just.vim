@@ -2,7 +2,7 @@
 " Language:    Justfile
 " Maintainer:  Naomi Bogart <noah.bogart@hey.com>
 " URL:         https://github.com/NoahTheDuke/vim-just.git
-" Last Change: 2026 Aug 07
+" Last Change: 2026 Dec 20
 
 if exists('b:current_syntax')
   finish
