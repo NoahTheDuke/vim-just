@@ -109,11 +109,11 @@ syn region justListLiteralInInterp
    \ contained
    \ contains=@justExprInInterp
 
-syn match justRecipeAt "^@" contained
+syn match justRecipeAt "\V@" contained
 syn match justRecipeColon ":" contained
 
 syn region justRecipeAttributes
-   \ matchgroup=justRecipeAttr start='\v^%(\\\n)@3<!\[' end='\V]'
+   \ matchgroup=justRecipeAttr start='\v^%(\\\n)@3<!\s*\[' end='\V]'
    \ contains=justRecipeAttr,justRecipeAttrSep,justRecipeAttrArgsGeneric,justRecipeAttrArgError,justRecipeAttrValueShort,justArgRecipeAttrName
 
 syn keyword justRecipeAttr
@@ -138,21 +138,18 @@ syn match justArgRecipeAttrName '\v\k@1<!arg%(\s|\\\n)*\(@='he=s+3 contained
 syn region justArgRecipeAttrArgs matchgroup=justRecipeAttr start='\V(' end='\V)' contained
    \ contains=@justStringLiterals,justRecipeAttrKeywordArg,justArgRecipeAttrKeywords
 
-syn match justRecipeDeclSimple "\v^\@?\h\k*%(\s|\\\n)*%(:\=@!)@="
-   \ transparent contains=justRecipeName
-   \ nextgroup=justRecipeNoDeps,justRecipeDeps
-
-syn region justRecipeDeclComplex start="\v^\@?\h\k*%(\s|\\\n)+%([+*$]+%(\s|\\\n)*)*\h" end="\v%(:\=@!)@=|$"
-   \ transparent
-   \ contains=justRecipeName,justParameter
-   \ nextgroup=justRecipeNoDeps,justRecipeDeps
-
-syn match justRecipeName "\v^\@?\h\k*" transparent contained contains=justRecipeAt,justNamepathComponent
+syn region justRecipeDef
+   \ start="\v^%(\\\n)@3<!\z(\s*)\@?\h\k*%(%(\s|\\\n)+%([+*$]+%(\s|\\\n)*)*\h|%(\s|\\\n)*%(:\=@!)@=)"
+   \ skip='\n\s*\n'
+   \ end="\v^%(\\\n)@3<!%(%(\z1@!|\z1\S))@="
+   \ contains=justRecipeName,justParameter,justRecipeNoDeps,justRecipeDeps,justComment
 
 syn match justParameter "\v%(\s|\\\n)@3<=%(%([*+]%(\s|\\\n)*)?%(\$%(\s|\\\n)*)?|\$%(\s|\\\n)*[*+]%(\s|\\\n)*)\h\k*"
    \ transparent contained
    \ contains=justName,justVariadicPrefix,justParamExport,justVariadicPrefixError
    \ nextgroup=justPreParamValue
+
+syn match justRecipeName "\v^%(\\\n)@3<!\s*\zs\@?\h\k*" contained contains=justRecipeAt,justNamepathComponent
 
 syn match justPreParamValue '\v%(\s|\\\n)*\=%(\s|\\\n)*'
    \ contained transparent
@@ -199,27 +196,27 @@ syn match justRecipeDepList '\V*' contained
 
 syn keyword justBoolean true false contained
 
-syn match justAssignment "\v^\h\k*%(\s|\\\n)*:\=" transparent contains=justAssignmentOperator
+syn match justAssignment "\v^%(\\\n)@3<!\s*\h\k*%(\s|\\\n)*:\=" transparent contains=justAssignmentOperator
 
-syn match justSet '\v^set' contained
+syn keyword justSet set contained
 syn keyword justSetKeywords
    \ allow-duplicate-recipes allow-duplicate-variables default-list default-script dotenv-command dotenv-load dotenv-filename dotenv-override dotenv-path dotenv-required dry-run export fallback guards ignore-comments indentation lazy lists minimum-version no-cd no-exit-message positional-arguments quiet script-interpreter shell tempdir unstable windows-shell working-directory
    \ contained
 syn keyword justSetDeprecatedKeywords windows-powershell contained
 
-syn match justStringSet '\v^set%(\s|\\\n)+\k+%(\s|\\\n)*:\=' transparent contains=justSet,justSetKeywords,justAssignmentOperator
+syn match justStringSet '\v^%(\\\n)@3<!\s*set%(\s|\\\n)+\k+%(\s|\\\n)*:\=' transparent contains=justSet,justSetKeywords,justAssignmentOperator
 
-syn match justBooleanSet "\v^set%(\s|\\\n)+%(allow-duplicate-%(recip|variabl)es|d%(efault-%(lis|scrip)t|otenv-%(load|override|required))|export|fallback|guards|ignore-comments|l%(azy|ists)|no-%(cd|exit-message)|positional-arguments|quiet|unstable|windows-powershell)%(%(\s|\\\n)*:\=%(\s|\\\n)*%(true|false))?%(\s|\\\n)*%($|#@=)"
+syn match justBooleanSet "\v^%(\\\n)@3<!\s*set%(\s|\\\n)+%(allow-duplicate-%(recip|variabl)es|d%(efault-%(lis|scrip)t|otenv-%(load|override|required))|export|fallback|guards|ignore-comments|l%(azy|ists)|no-%(cd|exit-message)|positional-arguments|quiet|unstable|windows-powershell)%(%(\s|\\\n)*:\=%(\s|\\\n)*%(true|false))?%(\s|\\\n)*%($|#@=)"
    \ contains=justSet,justSetKeywords,justSetDeprecatedKeywords,justAssignmentOperator,justBoolean
    \ transparent
 
 syn match justShellSet
-   \ "\v^set%(\s|\\\n)+%(s%(hell|cript-interpreter)|windows-shell)%(\s|\\\n)*:\=%(\s|\\\n)*\[@="
+   \ "\v^%(\\\n)@3<!\s*set%(\s|\\\n)+%(s%(hell|cript-interpreter)|windows-shell)%(\s|\\\n)*:\=%(\s|\\\n)*\[@="
    \ contains=justSet,justSetKeywords,justAssignmentOperator
    \ transparent skipwhite
 
-syn match justAlias '\v^alias' contained
-syn match justAliasDecl "\v^%(\\\n)@3<!alias%(\s|\\\n)+\h\k*%(\s|\\\n)*:\=%(\s|\\\n)*"
+syn match justAlias '\v^\s*\zsalias' contained
+syn match justAliasDecl "\v^%(\\\n)@3<!\s*alias%(\s|\\\n)+\h\k*%(\s|\\\n)*:\=%(\s|\\\n)*"
    \ transparent
    \ contains=justAlias,justNamepathComponent,justAssignmentOperator
    \ nextgroup=justAliasRes
@@ -227,16 +224,16 @@ syn match justAliasRes '\v\h\k*%(%(\s|\\\n)*::%(\s|\\\n)*\h\k*)*%(\s|\\\n)*%(#@=
    \ contained transparent
    \ contains=justNamepath
 
-syn match justExportedAssignment "\v^%(\\\n)@3<!export%(\s|\\\n)+\h\k*%(\s|\\\n)*:\=" transparent
+syn match justExportedAssignment "\v^%(\\\n)@3<!\s*export%(\s|\\\n)+\h\k*%(\s|\\\n)*:\=" transparent
    \ contains=justExport,justAssignmentOperator
-syn match justExport '\v^export' contained
+syn match justExport '\v^\s*\zsexport' contained
 
-syn match justEagerAssignment "\v^%(\\\n)@3<!eager%(\s|\\\n)+\h\k*%(\s|\\\n)*:\=" transparent
+syn match justEagerAssignment "\v^%(\\\n)@3<!\s*eager%(\s|\\\n)+\h\k*%(\s|\\\n)*:\=" transparent
    \ contains=justEager,justAssignmentOperator
-syn match justEager '^eager' contained
+syn match justEager '^\s*\zseager' contained
 
-syn match justUnexportStatement '\v^unexport%(\s|\\\n)+\w+\s*%(#|$)@=' contains=justUnexport
-syn match justUnexport '\v^unexport' contained
+syn match justUnexportStatement '\v^%(\\\n)@3<!\s*unexport%(\s|\\\n)+\w+\s*%(#|$)@=' contains=justUnexport
+syn match justUnexport '\v^\s*\zsunexport' contained
 
 syn keyword justConditional if else
 syn region justConditionalBraces start="\v\{\{@!" end="\v\}@=" transparent contains=@justExpr
@@ -265,6 +262,10 @@ syn region justShebangBody
 
 syn cluster justBodies contains=justBody,justShebangBody
 
+syn match justInlineModDecl '\v^%(\\\n)@3<!\s*mod%(\s|\\\n)+\h\k*%(\s|\\\n)*::%(%(\s|\\\n)*#.*$)?%(\_s|\\\n)*\n'
+   \ contains=justModStatement,justName,justInlineModColonColon,justComment
+syn match justInlineModColonColon '\V::' contained
+
 syn match justIndentError '\v^%(\\\n)@3<!%( +\zs\t|\t+\zs )\s*\S@='
 syn match justShebangIndentError '\v^ +\zs\t\s*\S@='
 
@@ -283,7 +284,7 @@ syn match justFunctionCall "\v\w+%(\s|\\\n)*\(@=" transparent
 
 syn region justUserDefinedFunction
    \ skip='\\\n' end='\v#@=|\\@1<!\n'
-   \ matchgroup=justUserFunctionName start="\v^%(\\\n)@3<!\h\k*%(%(\s|\\\n)*\(%(.|\\?\n)*\)%(\s|\\\n)*:\=)@="
+   \ matchgroup=justUserFunctionName start="\v^%(\\\n)@3<!\s*\h\k*%(%(\s|\\\n)*\(%(.|\\?\n)*\)%(\s|\\\n)*:\=)@="
    \ contains=justAssignmentOperator,@justExprInInterp
 
 syn match justUserFunctionName "\v\w+" contained
@@ -359,18 +360,18 @@ syn cluster justExprInInterp contains=@justExprBase,justName,justExprParenInInte
 
 syn cluster justExprFunc contains=@justBuiltInFunctions,justReplaceRegex,justExprParen
 
-syn match justImport /\v^import%(%(\s|\\\n)*\?%(\s|\\\n)*|%(\s|\\\n)+)%(glob%(\s|\\\n)*['"]@=|%(x?['"])@=)/ transparent
+syn match justImport /\v^%(\\\n)@3<!\s*import%(%(\s|\\\n)*\?%(\s|\\\n)*|%(\s|\\\n)+)%(glob%(\s|\\\n)*['"]@=|%(x?['"])@=)/ transparent
    \ contains=justImportStatement,justOptionalFile,justImportGlob
-syn match justImportStatement '^import' contained
+syn match justImportStatement '^\s*\zsimport' contained
 
 syn keyword justImportGlob glob
    \ contained
 
-syn match justImportGlobError /\v^import%(%(\s|\\\n)*\?%(\s|\\\n)*|%(\s|\\\n)+)glob%(\s|\\\n)+x/
+syn match justImportGlobError /\v^%(\\\n)@3<!\s*import%(%(\s|\\\n)*\?%(\s|\\\n)*|%(\s|\\\n)+)glob%(\s|\\\n)+x/
 
-syn match justModule /\v^mod%(%(\s|\\\n)*\?)?%(\s|\\\n)+\h\k*\s*%($|%(\s|\\\n)*%(x?['"]|#)@=)/
+syn match justModule /\v^%(\\\n)@3<!\s*mod%(%(\s|\\\n)*\?)?%(\s|\\\n)+\h\k*\s*%($|%(\s|\\\n)*%(x?['"]|#)@=)/
    \ transparent contains=justModStatement,justName,justOptionalFile
-syn match justModStatement '^mod' contained
+syn match justModStatement '^\s*\zsmod' contained
 
 syn match justOptionalFile '\V?' contained
 
@@ -418,6 +419,7 @@ hi def link justImportGlob                       StorageClass
 hi def link justImportGlobError                  Error
 hi def link justImportStatement                  Include
 hi def link justIndentError                      Error
+hi def link justInlineModColonColon              Delimiter
 hi def link justInterpError                      Error
 hi def link justInterpolation                    Normal
 hi def link justInterpolationDelim               Delimiter
