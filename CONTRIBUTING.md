@@ -25,20 +25,24 @@ surprised if we close your PR while pushing your authored commit directly to mai
 ### Code Contributions
 
 **We do not accept third-party code contributions containing any AI-generated code.**
-**Only code contributions originating from vim-just developers may use any form of AI assistance.**
+**Only code contributions originating from `vim-just` developers or the `just` author may use any form of AI assistance.**
+
+**Additionally, we do not commit AI-generated contributions to `syntax/just.vim` or our documentation.**
 
 In our experience,
 AI-generating usable code takes highly-detailed prompting
 and feedback-informed trial-and-error.
+The process depends on having decent intuitive sense of code quality.
 Since `vim-just` has quite a few non-obvious tricky aspects,
-AI coding assistance with `vim-just` would require knowing these subtleties well enough to:
+AI coding assistance with `vim-just` would require knowing the ropes well enough to:
 
- - explain them in the needed level of detail,
- - spot where an AI misses them,
+ - explain tricky aspects in the needed level of detail,
+ - spot which aspects of an AI answer are likely to be good and which are likely to be off - and know how to verify all of it,
+ - spot where an AI misses a known subtlety,
  - know what concept(s) need to be iteratively explained better in the prompt to help the AI improve its answers, and
  - know how and when to switch to tuning the code by hand.
 
-That requires developer-level familiarity with `vim-just`'s code.
+That requires developer-level familiarity with the code in question.
 
 If AI assistance is useful for a code change, it's more straightforward and more fun for us to prompt the AI ourselves on our own terms.  This streamlines the review process and provides more opportunity for maximizing code quality before committing.
 
@@ -47,7 +51,7 @@ We're happy to assist people who are willing to learn and care for the `vim-just
 ### Commenting
 
 Please do not use any generative AI when commenting in this project in any form -
-not when filing an issue, not when writing a pull request description, not when writing a comment, not when writing a commit message, etc.
+not when filing an issue, not when writing a pull request description, not when writing a comment, not when writing a commit message, not when writing project documentation, etc.
 
 These means of communication exist primarily for humans to connect about this project.
 If we want to talk to an AI,
