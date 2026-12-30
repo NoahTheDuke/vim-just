@@ -101,11 +101,12 @@ syn match justAssignmentOperator "\V:=" contained
 syn region justExprParen start='\V(' end='\V)' transparent contains=@justExpr
 syn region justExprParenInInterp start='\V(' end='\V)' transparent contained contains=@justExprInInterp
 
-syn region justListLiteral
+syn region justList
    \ start='\V[' end='\V]'
    \ contains=@justExpr
-syn region justListLiteralInInterp
+syn region justListInInterp
    \ start='\V[' end='\V]'
+   \ transparent
    \ contained
    \ contains=@justExprInInterp
 
@@ -137,6 +138,10 @@ syn match justArgRecipeAttrName '\v\k@1<!arg%(\s|\\\n)*\(@='he=s+3 contained
    \ nextgroup=justArgRecipeAttrArgs
 syn region justArgRecipeAttrArgs matchgroup=justRecipeAttr start='\V(' end='\V)' contained
    \ contains=@justStringLiterals,justRecipeAttrKeywordArg,justArgRecipeAttrKeywords
+
+syn match justConditional '\v\k@1<!%(if|else%(%(\s|\\\n)+if)?)\k@!'
+syn region justConditionalBraces start="\v\{\{@!" end="\v\}@=" transparent contains=@justExpr
+syn region justConditionalBracesInInterp start="\v\{\{@!" end="\V}" transparent contained contains=@justExprInInterp
 
 syn region justRecipeDef
    \ start="\v^%(\\\n)@3<!\z(\s*)\@?\h\k*%(%(\s|\\\n)+%([+*$]+%(\s|\\\n)*)*\h|%(\s|\\\n)*%(:\=@!)@=)"
@@ -234,10 +239,6 @@ syn match justEager '^\s*\zseager' contained
 
 syn match justUnexportStatement '\v^%(\\\n)@3<!\s*unexport%(\s|\\\n)+\w+\s*%(#|$)@=' contains=justUnexport
 syn match justUnexport '\v^\s*\zsunexport' contained
-
-syn keyword justConditional if else
-syn region justConditionalBraces start="\v\{\{@!" end="\v\}@=" transparent contains=@justExpr
-syn region justConditionalBracesInInterp start="\v\{\{@!" end="\V}" transparent contained contains=@justExprInInterp
 
 syn match justLineLeadingSymbol "\v^%(\\\n)@3<!\s+\zs%(\@%(-\??|\?-?)|-%(\?\@?|\@\??)|\?%(-\@?|\@-?)|[@?-])" contained
    \ contains=justLineLeadingSymbolError

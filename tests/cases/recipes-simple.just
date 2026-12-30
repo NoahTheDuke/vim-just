@@ -12,6 +12,12 @@ alias foo := tab
 alias:
   echo alias
 
+if:
+	echo recipe named if
+
+else:
+	echo recipe named else
+
 simple_dep: dependency5
 
 simple_multiline:

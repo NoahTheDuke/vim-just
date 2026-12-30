@@ -100,7 +100,7 @@ foo   <span class="Operator">:=</span> <span class="Conditional">if</span> <span
 foo_b <span class="Operator">:=</span> <span class="Conditional">if</span> <span class="String">"hello"</span> <span class="Conditional">==</span> <span class="String">"goodbye"</span> { <span class="String">"xyz"</span> } <span class="Conditional">else</span> { <span class="Conditional">if</span> <span class="String">"no"</span> <span class="Conditional">==</span> <span class="String">"no"</span> { <span class="String">"yep"</span>} <span class="Conditional">else</span> { <span class="Exception">error</span>(<span class="String">"123"</span>) } }
 foo_c <span class="Operator">:=</span> <span class="Conditional">if</span> <span class="String">"hello"</span> <span class="Conditional">==</span> <span class="String">"goodbye"</span> {
   <span class="String">"xyz"</span>
-} <span class="Conditional">else</span> <span class="Conditional">if</span> <span class="String">"a"</span> <span class="Conditional">==</span> <span class="String">"a"</span> {
+} <span class="Conditional">else if</span> <span class="String">"a"</span> <span class="Conditional">==</span> <span class="String">"a"</span> {
   <span class="String">"abc"</span>
 } <span class="Conditional">else</span> {
   <span class="String">"123"</span>

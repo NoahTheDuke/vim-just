@@ -122,6 +122,11 @@ list_with_expr <span class="Operator">:=</span> [<span class="Conditional">if</s
   <span class="Exception">assert</span>(<span class="String">"foo"</span>), <span class="String">'{'</span> <span class="Operator">+</span> <span class="Macro">shadowuuid</span>() <span class="Operator">+</span> <span class="String">'}'</span>, <span class="Function">just_version</span>()
 ]
 
+inner_list_then_cond <span class="Operator">:=</span> [
+  [<span class="String">'a'</span>, <span class="String">'b'</span>],
+  <span class="Conditional">if</span> foo <span class="Conditional">==</span> <span class="String">'b'</span> { <span class="String">'c'</span> } <span class="Conditional">else</span> { <span class="String">'d'</span> },
+]
+
 
 <span class="Type">[</span>
 <span class="Type">arg(</span><span class="String">'flag'</span>, <span class="Keyword">short</span>, <span class="Keyword">long</span>, <span class="Keyword">flag</span><span class="Type">)</span><span class="Operator">,</span>

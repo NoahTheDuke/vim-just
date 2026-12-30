@@ -122,6 +122,11 @@ list_with_expr := [if "a" == "b" { "unreachable" }else { "always"}, zero + HEXUP
   assert("foo"), '{' + shadowuuid() + '}', just_version()
 ]
 
+inner_list_then_cond := [
+  ['a', 'b'],
+  if foo == 'b' { 'c' } else { 'd' },
+]
+
 
 [
 arg('flag', short, long, flag),
