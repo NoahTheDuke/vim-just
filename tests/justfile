@@ -38,6 +38,10 @@ deps:
 build:
   cargo build
 
+# download the crates.io dependencies of the test runner
+fetch:
+  cargo fetch --target {{`rustc --version --verbose | grep -P '^host:\s' | awk '{print $2}'`}}
+
 # for test runner development: strict production-level checks on test runner code
 lint:
   cargo clippy --all-targets --all-features -- -Dwarnings
