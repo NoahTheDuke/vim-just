@@ -42,6 +42,10 @@ build:
 fetch:
   cargo fetch --target {{`rustc --version --verbose | grep -P '^host:\s' | awk '{print $2}'`}}
 
+# delete test runner build dir
+clean:
+  cargo clean
+
 # for test runner development: strict production-level checks on test runner code
 lint:
   cargo clippy --all-targets --all-features -- -Dwarnings
