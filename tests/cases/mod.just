@@ -28,6 +28,9 @@ mod? x"$FOO.just"
 [doc("documented module")]
 mod foo
 
+mod?\
+mod
+
 alias foo := foo::foo
 alias foo := foo\
 ::\

@@ -29,6 +29,10 @@ other_export := '1'
 export some_export := '0' + other_export
 export SOME_EXPORT2:='1'
 
+alias\
+alias\
+ := multi
+
 valid_uuid := uuid( )
 
 this_justfile := justfile	 ( 
