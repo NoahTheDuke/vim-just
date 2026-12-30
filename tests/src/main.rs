@@ -117,9 +117,9 @@ fn main() -> io::Result<()> {
 
     let expected = fs::read_to_string(expected)?;
 
-    let diff = similar::TextDiff::from_lines(output, &expected)
+    let diff = similar::TextDiff::from_lines(expected, output)
       .unified_diff()
-      .header("output", "expected")
+      .header("expected", "output")
       .to_string();
     if diff.is_empty() {
       eprintln!("ok");
