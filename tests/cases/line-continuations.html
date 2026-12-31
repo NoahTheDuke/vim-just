@@ -128,15 +128,15 @@ foo <span class="Special">\</span>
 <span class="Operator">=</span> <span class="Special">\</span>
 <span class="Delimiter">(</span> f1 <span class="Operator">+</span> <span class="String">'X'</span> <span class="Operator">+</span> f2<span class="Delimiter">)</span> <span class="Special">\</span>
 <span class="Operator">:</span>
-<span class="Number">&Tab;echo </span><span class="Delimiter">{{</span><span class="Normal"> </span><span class="Special">\</span>
-<span class="Normal">&Tab;  </span><span class="Identifier">param1</span><span class="Normal"> </span><span class="Special">\</span>
-<span class="Normal">&Tab;</span><span class="Delimiter">}}</span>
+<span class="Number">&Tab;echo </span><span class="Delimiter">{{</span> <span class="Special">\</span>
+&Tab;  <span class="Identifier">param1</span> <span class="Special">\</span>
+&Tab;<span class="Delimiter">}}</span>
 
 <span class="Function">test9</span><span class="Operator">:</span>
 <span class="Number">  echo </span><span class="Delimiter">{{</span><span class="Special">\</span>
-<span class="Normal">    </span><span class="Function">num_cpus</span><span class="Normal">(</span><span class="Special">\</span>
-<span class="Normal">    ) </span><span class="Special">\</span>
-<span class="Normal">  </span><span class="Delimiter">}}</span>
+    <span class="Function">num_cpus</span>(<span class="Special">\</span>
+    ) <span class="Special">\</span>
+  <span class="Delimiter">}}</span>
 
 <span class="Function">test10</span> <span class="Identifier">param1</span><span class="Operator">=</span><span class="Special">\</span>
 <span class="Function">num_cpus</span>() <span class="Special">\</span>
@@ -159,7 +159,7 @@ foo <span class="Special">\</span>
 )<span class="Operator">:</span>  <span class="Special">\</span>
 <span class="Comment"># comment \</span>
 <span class="Number">&Tab;echo </span><span class="Delimiter">{{</span><span class="Identifier">param1</span><span class="Special">\</span>
-<span class="Normal">&Tab;  </span><span class="Operator">/</span><span class="Normal"> </span><span class="Identifier">param2</span><span class="Normal"> </span><span class="Delimiter">}}</span>
+&Tab;  <span class="Operator">/</span> <span class="Identifier">param2</span> <span class="Delimiter">}}</span>
 <span class="Number">&Tab;echo .</span>
 
 <span class="Function">test11</span><span class="Operator">:</span> <span class="Function">a</span> <span class="Special">\</span>
@@ -175,6 +175,6 @@ foo <span class="Special">\</span>
 <span class="Number">&Tab;echo Test13</span>
 
 <span class="Function">continued_interpolation</span><span class="Operator">:</span>
-<span class="Number">&Tab;echo </span><span class="Delimiter">{{</span><span class="String">"foo "</span><span class="Normal"> </span><span class="Operator">+</span><span class="Normal"> </span><span class="Special">\</span>
-<span class="Normal"> </span><span class="Identifier">f2</span><span class="Normal"> </span><span class="Special">\</span>
-<span class="Normal"> </span><span class="Delimiter">}}</span>
+<span class="Number">&Tab;echo </span><span class="Delimiter">{{</span><span class="String">"foo "</span> <span class="Operator">+</span> <span class="Special">\</span>
+ <span class="Identifier">f2</span> <span class="Special">\</span>
+ <span class="Delimiter">}}</span>

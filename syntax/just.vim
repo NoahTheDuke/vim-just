@@ -106,7 +106,6 @@ syn region justList
    \ contains=@justExpr
 syn region justListInInterp
    \ start='\V[' end='\V]'
-   \ transparent
    \ contained
    \ contains=@justExprInInterp
 
@@ -438,7 +437,6 @@ hi def link justImportGlobError                  Error
 hi def link justIndentError                      Error
 hi def link justInlineModColonColon              Delimiter
 hi def link justInterpError                      Error
-hi def link justInterpolation                    Normal
 hi def link justInterpolationDelim               Delimiter
 hi def link justLineContinuation                 Special
 hi def link justLineLeadingSymbol                Special

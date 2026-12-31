@@ -70,15 +70,15 @@ list_with_comments <span class="Operator">:=</span> [
   <span class="String">"bar"</span>,<span class="Comment">#comment \</span>
   <span class="String">"baz"</span>
 ]
-fstring_with_list_with_comments <span class="Operator">:=</span> <span class="String">f"foo  </span><span class="Delimiter">{{</span><span class="Normal">[</span>
-<span class="Normal">  </span><span class="Comment"># comment</span>
-<span class="Normal">  </span><span class="String">'b'</span><span class="Normal">, </span><span class="Comment">#comment</span>
-<span class="Normal">  </span><span class="String">'a'</span><span class="Normal">, </span><span class="Comment">#comment \</span>
-<span class="Normal">  </span><span class="String">'r'</span>
-<span class="Normal">]</span><span class="Delimiter">}}</span><span class="String">"</span>
+fstring_with_list_with_comments <span class="Operator">:=</span> <span class="String">f"foo  </span><span class="Delimiter">{{</span>[
+  <span class="Comment"># comment</span>
+  <span class="String">'b'</span>, <span class="Comment">#comment</span>
+  <span class="String">'a'</span>, <span class="Comment">#comment \</span>
+  <span class="String">'r'</span>
+]<span class="Delimiter">}}</span><span class="String">"</span>
 
 <span class="Comment"># === User-defined functions ===</span>
-<span class="Macro">hello</span>(<span class="Identifier">name</span>) <span class="Operator">:=</span> <span class="String">f"Hello, </span><span class="Delimiter">{{</span><span class="Normal"> </span><span class="Identifier">name</span><span class="Normal"> </span><span class="Delimiter">}}</span><span class="String">!"</span>
+<span class="Macro">hello</span>(<span class="Identifier">name</span>) <span class="Operator">:=</span> <span class="String">f"Hello, </span><span class="Delimiter">{{</span> <span class="Identifier">name</span> <span class="Delimiter">}}</span><span class="String">!"</span>
 <span class="Macro">greet</span> (<span class="Identifier">name</span>) <span class="Operator">:=</span> <span class="String">"Hi, "</span> <span class="Operator">+</span> <span class="Identifier">name</span> <span class="Operator">+</span> <span class="String">"!"</span>
 
 <span class="Macro">wave</span><span class="Special">\</span>
@@ -118,7 +118,7 @@ fstring_with_list_with_comments <span class="Operator">:=</span> <span class="St
 user_func_prefixing_builtin_func_name <span class="Operator">:=</span> <span class="Macro">shadow_replace_regex</span>(<span class="Macro">shadowuuid</span>(), <span class="String">'-'</span>, <span class="String">''</span>)
 
 list_with_expr <span class="Operator">:=</span> [<span class="Conditional">if</span> <span class="String">"a"</span> <span class="Conditional">==</span> <span class="String">"b"</span> { <span class="String">"unreachable"</span> }<span class="Conditional">else</span> { <span class="String">"always"</span>}, zero <span class="Operator">+</span> <span class="Constant">HEXUPPER</span>,
-  <span class="String">f"""</span><span class="Delimiter">{{</span><span class="Identifier">foo</span><span class="Normal"> </span><span class="Operator">+</span><span class="Normal"> </span><span class="String">"foo"</span><span class="Delimiter">}}</span><span class="String"> bar"""</span>,
+  <span class="String">f"""</span><span class="Delimiter">{{</span><span class="Identifier">foo</span> <span class="Operator">+</span> <span class="String">"foo"</span><span class="Delimiter">}}</span><span class="String"> bar"""</span>,
   <span class="Exception">assert</span>(<span class="String">"foo"</span>), <span class="String">'{'</span> <span class="Operator">+</span> <span class="Macro">shadowuuid</span>() <span class="Operator">+</span> <span class="String">'}'</span>, <span class="Function">just_version</span>()
 ]
 
@@ -139,7 +139,7 @@ inner_list_then_cond <span class="Operator">:=</span> [
 <span class="Function">build</span> <span class="Identifier">target</span> <span class="Statement">*</span><span class="Identifier">platform</span><span class="Operator">:</span> <span class="Repeat">*</span><span class="Delimiter">(</span><span class="Function">compile</span> target <span class="Repeat">*</span>platform<span class="Delimiter">)</span>
 
 <span class="Special">@</span><span class="Function">compile</span> <span class="Identifier">target</span> <span class="Identifier">platform</span><span class="Operator">:</span>
-<span class="Number">  echo compiling </span><span class="Delimiter">{{</span><span class="Normal"> </span><span class="Identifier">target</span><span class="Normal"> </span><span class="Delimiter">}}</span><span class="Number"> for </span><span class="Delimiter">{{</span><span class="Normal"> </span><span class="Identifier">platform</span><span class="Normal"> </span><span class="Delimiter">}}</span><span class="Number">…</span>
+<span class="Number">  echo compiling </span><span class="Delimiter">{{</span> <span class="Identifier">target</span> <span class="Delimiter">}}</span><span class="Number"> for </span><span class="Delimiter">{{</span> <span class="Identifier">platform</span> <span class="Delimiter">}}</span><span class="Number">…</span>
 
 <span class="Type">[script]</span>
 <span class="Type">[cache(</span><span class="Keyword">inputs</span> <span class="Operator">=</span> <span class="String">"/proc/cpuinfo"</span>, <span class="Keyword">outputs</span> <span class="Operator">=</span> <span class="String">".justcache/foo1.txt"</span>, <span class="Keyword">extra</span> <span class="Operator">=</span> <span class="Special">`nproc --all`</span><span class="Type">)]</span>

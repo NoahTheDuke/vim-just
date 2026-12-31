@@ -199,7 +199,7 @@
   <span class="Function">cont_param</span> <span class="Identifier">param1</span><span class="Operator">=</span><span class="String">"foo"</span> <span class="Special">\</span>
   <span class="Identifier">param2</span><span class="Operator">=</span><span class="String">'bar'</span> <span class="Special">\</span>
   <span class="Identifier">param3</span> <span class="Operator">=</span> <span class="String">"baz"</span><span class="Operator">:</span>
-<span class="Number">    echo </span><span class="Delimiter">{{</span><span class="Function">quote</span><span class="Normal">(</span><span class="Identifier">param1</span><span class="Normal">)</span><span class="Delimiter">}}</span><span class="Number"> </span><span class="Delimiter">{{</span><span class="Function">quote</span><span class="Normal">(</span><span class="Identifier">param2</span><span class="Normal">)</span><span class="Delimiter">}}</span><span class="Number"> </span><span class="Delimiter">{{</span><span class="Function">quote</span><span class="Normal">(</span><span class="Identifier">param3</span><span class="Normal">)</span><span class="Delimiter">}}</span>
+<span class="Number">    echo </span><span class="Delimiter">{{</span><span class="Function">quote</span>(<span class="Identifier">param1</span>)<span class="Delimiter">}}</span><span class="Number"> </span><span class="Delimiter">{{</span><span class="Function">quote</span>(<span class="Identifier">param2</span>)<span class="Delimiter">}}</span><span class="Number"> </span><span class="Delimiter">{{</span><span class="Function">quote</span>(<span class="Identifier">param3</span>)<span class="Delimiter">}}</span>
 
   <span class="Function">space2</span> <span class="Operator">:</span>
 <span class="Number">    echo space before colon</span>
@@ -211,11 +211,11 @@
 
   <span class="Function">variadic_param1</span> <span class="Special">\</span>
 <span class="Statement">*</span><span class="Identifier">param</span><span class="Operator">:</span>
-<span class="Number">    echo variadic with </span><span class="Delimiter">{{</span><span class="Function">quote</span><span class="Normal">(</span><span class="Identifier">param</span><span class="Normal">)</span><span class="Delimiter">}}</span>
+<span class="Number">    echo variadic with </span><span class="Delimiter">{{</span><span class="Function">quote</span>(<span class="Identifier">param</span>)<span class="Delimiter">}}</span>
 
   <span class="Function">variadic_param2</span> <span class="Statement">+</span> <span class="Identifier">param</span><span class="Operator">:</span>
-<span class="Number">    echo variadic with </span><span class="Delimiter">{{</span><span class="Normal"> </span><span class="Function">quote</span><span class="Normal">(</span>
-<span class="Identifier">param</span><span class="Normal">)</span>
+<span class="Number">    echo variadic with </span><span class="Delimiter">{{</span> <span class="Function">quote</span>(
+<span class="Identifier">param</span>)
 <span class="Delimiter">}}</span>
 
   <span class="Function">foo</span><span class="Operator">:</span> <span class="Function">cont_recipe</span> <span class="Function">space2</span>
