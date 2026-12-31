@@ -1,0 +1,27 @@
+<span class="Keyword">mod</span> <span class="Identifier">tabs_then_spaces</span><span class="Delimiter">::</span>
+
+&Tab;<span class="Error">  </span><span class="Statement">set</span> <span class="Keyword">unstable</span>
+&Tab;<span class="Error">  </span><span class="Statement">export</span> FOO <span class="Operator">:=</span> <span class="String">'123'</span>
+&Tab;<span class="Error">  </span><span class="Statement">alias</span> <span class="Function">fooo</span> <span class="Operator">:=</span> <span class="Function">foo</span>
+&Tab;<span class="Error">  </span><span class="Statement">unexport</span> FOO
+&Tab;<span class="Error">  </span><span class="Type">[no-cd]</span>
+&Tab;<span class="Error">  </span><span class="Function">recipe-start</span><span class="Operator">:</span>
+&Tab;<span class="Error">  &Tab;</span><span class="Function">echo</span> <span class="Identifier">body</span>
+
+<span class="Keyword">mod</span> <span class="Identifier">spaces_then_tabs</span><span class="Delimiter">::</span>
+  <span class="Error">&Tab;</span><span class="Statement">eager</span> foo <span class="Operator">:=</span> <span class="String">'dsa'</span>
+
+  <span class="Error">&Tab;</span><span class="Special">@</span><span class="Function">recipe-start</span><span class="Operator">:</span>
+  <span class="Error">&Tab;  </span><span class="Function">echo</span> <span class="Identifier">NOT</span> <span class="Identifier">valid</span> <span class="Identifier">recipe</span> <span class="Identifier">body</span>..
+
+  <span class="Error">&Tab;</span><span class="Include">import</span><span class="Conditional">?</span> <span class="String">'foo.just'</span>
+  <span class="Error">&Tab;</span><span class="Keyword">mod</span> <span class="Identifier">foo</span>
+
+<span class="Keyword">mod</span> <span class="Identifier">mixed</span><span class="Delimiter">::</span>
+ <span class="Error">&Tab; </span>a <span class="Operator">:=</span> b
+
+ <span class="Error">&Tab; </span><span class="Statement">set</span> <span class="Keyword">tempdir</span> <span class="Operator">:=</span> <span class="String">'/tmp'</span>
+
+<span class="Keyword">mod</span> <span class="Identifier">mixed-only-in-recipe-body</span><span class="Delimiter">::</span>
+  <span class="Function">recipe</span><span class="Operator">:</span>
+  <span class="Error">&Tab;</span><span class="Function">echo</span> <span class="Identifier">module</span> <span class="Identifier">is</span> <span class="Identifier">fine</span> <span class="Identifier">but</span> <span class="Identifier">recipe</span> <span class="Identifier">body</span> <span class="Identifier">is</span> <span class="Identifier">not</span>

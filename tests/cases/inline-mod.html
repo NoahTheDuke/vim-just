@@ -1,0 +1,258 @@
+<span class="Statement">set</span> <span class="Keyword">unstable</span>
+
+<span class="Keyword">mod</span> <span class="Identifier">standard</span><span class="Delimiter">::</span>
+  <span class="Function">recipe</span><span class="Operator">:</span>
+<span class="Number">    </span><span class="Special">@</span><span class="Number">echo standard</span>
+
+<span class="Keyword">mod</span>   <span class="Identifier">extraspaces</span> <span class="Delimiter">::</span>
+  <span class="Function">recipe</span><span class="Operator">:</span>
+<span class="Number">    </span><span class="Special">@</span><span class="Number">echo extraspaces</span>
+
+<span class="Keyword">mod</span> <span class="Identifier">backslash</span> <span class="Special">\</span>
+<span class="Delimiter">::</span>
+  <span class="Function">recipe</span><span class="Operator">:</span>
+<span class="Number">    </span><span class="Special">@</span><span class="Number">echo backslash</span>
+
+<span class="Keyword">mod</span> <span class="Identifier">commented</span><span class="Delimiter">::</span><span class="Comment">#inline comment</span>
+  <span class="Function">recipe</span><span class="Operator">:</span>
+<span class="Number">    </span><span class="Special">@</span><span class="Number">echo commented</span>
+
+<span class="Keyword">mod</span> <span class="Identifier">commented_space</span><span class="Delimiter">::</span>  <span class="Comment"># trailing comment</span>
+  <span class="Function">recipe</span><span class="Operator">:</span>
+<span class="Number">    </span><span class="Special">@</span><span class="Number">echo commented_space</span>
+
+<span class="Keyword">mod</span> <span class="Identifier">tabindented</span><span class="Delimiter">::</span>
+&Tab;<span class="Function">recipe</span><span class="Operator">:</span>
+<span class="Number">&Tab;&Tab;</span><span class="Special">@</span><span class="Number">echo tab indented</span>
+
+<span class="Keyword">mod</span> <span class="Identifier">backslash_comment</span> <span class="Special">\</span>
+<span class="Delimiter">::</span>  <span class="Comment"># comment after backslash+colons</span>
+  <span class="Function">recipe</span><span class="Operator">:</span>
+<span class="Number">    </span><span class="Special">@</span><span class="Number">echo bc</span>
+
+<span class="Keyword">mod</span> <span class="Identifier">backslash2</span> <span class="Delimiter">::</span><span class="Special">\</span>
+
+  <span class="Function">recipe</span><span class="Operator">:</span>
+<span class="Number">    echo recipe</span>
+
+<span class="Keyword">mod</span><span class="Special">\</span>
+<span class="Identifier">backslash3_with_blanklines</span><span class="Special">\</span>
+<span class="Delimiter">::</span>
+
+
+&Tab;<span class="Function">recipe</span><span class="Operator">:</span>
+<span class="Number">&Tab;&Tab;echo recipe</span>
+
+<span class="Number">&Tab;&Tab;echo still the recipe</span>
+&Tab;<span class="Function">other_recipe</span><span class="Operator">:</span>
+
+<span class="Keyword">mod</span> <span class="Identifier">outer</span><span class="Delimiter">::</span>
+  <span class="Statement">set</span> <span class="Keyword">unstable</span>
+
+  <span class="Function">outer_recipe</span><span class="Operator">:</span>
+<span class="Number">    echo outer</span>
+
+  <span class="Keyword">mod</span> <span class="Identifier">inner</span><span class="Delimiter">::</span>
+    <span class="Statement">set</span> <span class="Keyword">unstable</span>
+
+    <span class="Function">inner_recipe</span><span class="Operator">:</span>
+<span class="Number">      echo inner</span>
+
+    <span class="Keyword">mod</span> <span class="Identifier">leaf</span><span class="Delimiter">::</span>
+      <span class="Function">leaf_recipe</span><span class="Operator">:</span>
+<span class="Number">        echo leaf</span>
+
+      <span class="Comment"># leaf can also have its own features</span>
+      <span class="Type">[doc(</span><span class="String">"leaf doc"</span><span class="Type">)]</span>
+      <span class="Function">leaf_doc</span><span class="Operator">:</span>
+<span class="Number">        echo leaf-doc</span>
+
+      leaf_var <span class="Operator">:=</span> <span class="String">'leafval'</span>
+
+
+<span class="Keyword">mod</span> <span class="Identifier">deepnest</span><span class="Delimiter">::</span>
+  <span class="Statement">set</span> <span class="Keyword">unstable</span>
+  <span class="Statement">set</span> <span class="Keyword">export</span> <span class="Operator">:=</span> <span class="Boolean">true</span>
+
+  <span class="Keyword">mod</span> <span class="Identifier">level1</span><span class="Delimiter">::</span>
+    <span class="Statement">set</span> <span class="Keyword">unstable</span>
+    <span class="Keyword">mod</span> <span class="Identifier">level2</span> <span class="Delimiter">::</span>
+      <span class="Statement">set</span> <span class="Keyword">unstable</span>
+      <span class="Function">leaf</span><span class="Operator">:</span>
+<span class="Number">        echo deep</span>
+      <span class="Keyword">mod</span> <span class="Identifier">level3</span><span class="Delimiter">::</span>
+        <span class="Statement">set</span> <span class="Keyword">unstable</span>
+        <span class="Function">deepest</span><span class="Operator">:</span>
+<span class="Number">          echo deepest</span>
+        <span class="Keyword">mod</span> <span class="Identifier">level4</span> <span class="Special">\</span>
+        <span class="Delimiter">::</span>
+          <span class="Function">deepest_deeper</span><span class="Operator">:</span>
+<span class="Number">            echo deeper</span>
+
+    <span class="Function">l3dep</span><span class="Operator">:</span> <span class="Function">level2</span><span class="Delimiter">::</span><span class="Function">level3</span><span class="Delimiter">::</span><span class="Function">deepest</span> <span class="Special">\</span>
+&Tab;&Tab;<span class="Function">level2</span><span class="Delimiter">::</span><span class="Function">leaf</span>
+<span class="Number">       seq 0 3</span>
+
+
+<span class="Comment"># This module is documented</span>
+<span class="Type">[doc(</span><span class="String">"a documented inline module"</span><span class="Type">)]</span>
+<span class="Keyword">mod</span> <span class="Identifier">docmod</span><span class="Delimiter">::</span>
+  <span class="Type">[doc(</span><span class="String">'''</span>
+<span class="String">    Multi-line documentation</span>
+<span class="String">    for the recipe</span>
+<span class="String">  '''</span><span class="Type">)]</span>
+  <span class="Function">multi_doc</span><span class="Operator">:</span>
+<span class="Number">    echo multi-doc</span>
+
+<span class="Keyword">mod</span> <span class="Identifier">settingsmod</span><span class="Delimiter">::</span>
+  <span class="Statement">set</span> <span class="Keyword">quiet</span>
+  <span class="Statement">set</span> <span class="Keyword">no-cd</span> <span class="Operator">:=</span> <span class="Boolean">false</span>
+  <span class="Statement">set</span> <span class="Keyword">positional-arguments</span>
+  <span class="Statement">set</span> <span class="Keyword">working-directory</span> <span class="Operator">:=</span> <span class="String">'/tmp'</span>
+  <span class="Function">set</span> <span class="Identifier">quiet</span><span class="Operator">:</span>
+<span class="Number">    echo </span><span class="Delimiter">{{</span><span class="Identifier">quiet</span><span class="Delimiter">}}</span>
+
+<span class="Keyword">mod</span> <span class="Identifier">exportmod</span><span class="Delimiter">::</span>
+  <span class="Statement">set</span> <span class="Keyword">export</span> <span class="Operator">:=</span> <span class="Boolean">true</span>
+
+  exp_var <span class="Operator">:=</span> <span class="String">'exp-val'</span>
+  <span class="Statement">export</span> EXP <span class="Operator">:=</span> exp_var
+  <span class="Statement">unexport</span> UNEXP
+
+  <span class="Function">recipe</span> <span class="Statement">$</span><span class="Identifier">AN_ENV_VAR</span><span class="Operator">:</span>
+<span class="Number">    env | grep -F AN_ENV_VAR</span>
+
+<span class="Keyword">mod</span> <span class="Identifier">aliasmod</span><span class="Delimiter">::</span>
+  <span class="Function">real</span><span class="Operator">:</span>
+<span class="Number">    echo real</span>
+
+  <span class="Statement">alias</span> <span class="Function">short</span> <span class="Operator">:=</span> <span class="Function">real</span>
+  <span class="Statement">alias</span> <span class="Function">aliased</span> <span class="Operator">:=</span> <span class="Function">real</span>
+
+<span class="Keyword">mod</span> <span class="Identifier">importmod</span><span class="Delimiter">::</span>
+  <span class="Statement">set</span> <span class="Keyword">unstable</span>
+
+  <span class="Include">import</span><span class="Conditional">?</span> <span class="String">'nonexistent1.just'</span>
+  <span class="Include">import</span><span class="Conditional">?</span> <span class="Special">\</span>
+  <span class="String">'nonexistent2.just'</span>
+
+  <span class="Include">import</span><span class="Conditional">?</span><span class="String">x'nonexistent3.just'</span>
+
+  <span class="Function">recipe</span><span class="Operator">:</span>
+<span class="Number">    echo after imports</span>
+
+<span class="Keyword">mod</span> <span class="Identifier">shebangmod</span><span class="Delimiter">::</span>
+  <span class="Statement">set</span> <span class="Keyword">unstable</span>
+
+  <span class="Keyword">mod</span> <span class="Identifier">script-mod</span><span class="Delimiter">::</span>
+    <span class="Statement">set</span> <span class="Keyword">unstable</span>
+
+    <span class="Function">run</span> <span class="Identifier">foo</span><span class="Operator">:</span>
+<span class="SpecialComment">      #!/usr/bin/env bash</span>
+<span class="Number">      echo </span><span class="String">"shebang inside module"</span>
+<span class="Number">      echo </span><span class="String">"arg: $1"</span>
+
+  <span class="Function">recipe-after-nested-mod</span><span class="Operator">:</span>
+<span class="SpecialComment">    #!/bin/bash</span>
+<span class="Number">    echo </span><span class="String">"shebang after nested module"</span>
+
+  <span class="Type">[extension</span><span class="Operator">:</span> <span class="String">'.py'</span><span class="Type">]</span>
+  <span class="Function">python-datetime</span><span class="Operator">:</span>
+<span class="SpecialComment">    #!/usr/bin/env python3</span>
+<span class="Number">    import datetime</span>
+<span class="Number">    print(datetime.datetime.utcnow())</span>
+  <span class="Statement">alias</span> <span class="Function">s</span> <span class="Operator">:=</span> <span class="Function">script-mod</span><span class="Delimiter">::</span><span class="Function">run</span>
+
+
+<span class="Keyword">mod</span> <span class="Identifier">creative2</span><span class="Delimiter">::</span>
+  myvar <span class="Operator">:=</span> <span class="Special">\</span>
+  <span class="String">'hello'</span> <span class="Operator">+</span> <span class="Special">\</span>
+  <span class="Constant">PATH_VAR_SEP</span> <span class="Operator">+</span> <span class="Special">\</span>
+  <span class="String">'world'</span>
+
+  var1 <span class="Operator">:=</span> <span class="String">'hello'</span>
+  var2 <span class="Operator">:=</span> <span class="Special">\</span>
+  var1 <span class="Operator">+</span> <span class="String">' '</span> <span class="Operator">+</span> <span class="String">'world'</span>
+
+  _assertion <span class="Operator">:=</span> <span class="Exception">assert</span>(<span class="String">"true"</span> <span class="Conditional">=~</span> <span class="String">'true'</span>, <span class="String">'true is supposed to match true'</span>)
+
+  cond <span class="Operator">:=</span> <span class="Conditional">if</span> <span class="String">"foo"</span> <span class="Conditional">!=</span> <span class="String">"Foo"</span> {
+      <span class="String">'''</span>
+<span class="String"> case-sensitive</span>
+<span class="String">'''</span>
+} <span class="Conditional">else</span> <span class="Special">\</span>
+   { <span class="String">'Not case-sensitive'</span> <span class="Special">\</span>
+ }
+
+  <span class="Function">greet</span> <span class="Identifier">name</span><span class="Operator">=</span><span class="String">"stranger"</span><span class="Operator">:</span>
+<span class="Number">    </span><span class="Special">@</span><span class="Number">echo </span><span class="String">"Hello, </span><span class="Delimiter">{{</span><span class="Identifier">name</span><span class="Delimiter">}}</span><span class="String">! from </span><span class="Delimiter">{{</span><span class="Identifier">var2</span><span class="Delimiter">}}</span><span class="String">"</span>
+
+  <span class="Function">depends</span><span class="Operator">:</span> <span class="Function">space2</span>
+  <span class="Function">chained</span><span class="Operator">:</span> <span class="Delimiter">(</span><span class="Function">greet</span> <span class="String">'alice'</span><span class="Delimiter">)</span>
+<span class="Number">    echo done</span>
+
+  <span class="Function">cont_recipe</span><span class="Operator">:</span>
+<span class="Number">    echo </span><span class="String">'line one'</span><span class="Number"> </span><span class="Special">\</span>
+<span class="Number">    </span><span class="String">'line two'</span><span class="Number"> </span><span class="Special">\</span>
+<span class="Number">    </span><span class="String">'line three'</span>
+
+  <span class="Function">cont_param</span> <span class="Identifier">param1</span><span class="Operator">=</span><span class="String">"foo"</span> <span class="Special">\</span>
+  <span class="Identifier">param2</span><span class="Operator">=</span><span class="String">'bar'</span> <span class="Special">\</span>
+  <span class="Identifier">param3</span> <span class="Operator">=</span> <span class="String">"baz"</span><span class="Operator">:</span>
+<span class="Number">    echo </span><span class="Delimiter">{{</span><span class="Function">quote</span><span class="Normal">(</span><span class="Identifier">param1</span><span class="Normal">)</span><span class="Delimiter">}}</span><span class="Number"> </span><span class="Delimiter">{{</span><span class="Function">quote</span><span class="Normal">(</span><span class="Identifier">param2</span><span class="Normal">)</span><span class="Delimiter">}}</span><span class="Number"> </span><span class="Delimiter">{{</span><span class="Function">quote</span><span class="Normal">(</span><span class="Identifier">param3</span><span class="Normal">)</span><span class="Delimiter">}}</span>
+
+  <span class="Function">space2</span> <span class="Operator">:</span>
+<span class="Number">    echo space before colon</span>
+
+  <span class="Function">multi_dep</span><span class="Operator">:</span> <span class="Delimiter">(</span><span class="Function">cont_recipe</span> <span class="Special">\</span>
+  <span class="Delimiter">)</span> <span class="Delimiter">(</span><span class="Function">variadic_param1</span> <span class="Special">\</span>
+  <span class="String">'test'</span><span class="Delimiter">)</span>
+<span class="Number">    echo multi dep</span>
+
+  <span class="Function">variadic_param1</span> <span class="Special">\</span>
+<span class="Statement">*</span><span class="Identifier">param</span><span class="Operator">:</span>
+<span class="Number">    echo variadic with </span><span class="Delimiter">{{</span><span class="Function">quote</span><span class="Normal">(</span><span class="Identifier">param</span><span class="Normal">)</span><span class="Delimiter">}}</span>
+
+  <span class="Function">variadic_param2</span> <span class="Statement">+</span> <span class="Identifier">param</span><span class="Operator">:</span>
+<span class="Number">    echo variadic with </span><span class="Delimiter">{{</span><span class="Normal"> </span><span class="Function">quote</span><span class="Normal">(</span>
+<span class="Identifier">param</span><span class="Normal">)</span>
+<span class="Delimiter">}}</span>
+
+  <span class="Function">foo</span><span class="Operator">:</span> <span class="Function">cont_recipe</span> <span class="Function">space2</span>
+  <span class="Type">[no-cd]</span>
+  <span class="Function">bar</span><span class="Operator">:</span>
+<span class="Number">    echo Bar recipe body</span>
+
+  <span class="Function">baz</span><span class="Operator">:</span> <span class="Function">cont_recipe</span> <span class="Delimiter">&amp;&amp;</span> <span class="Function">space2</span>
+<span class="Number">    </span><span class="Special">-@</span><span class="Number">echo baz</span>
+
+  <span class="Type">[arg(</span><span class="String">"verbose"</span>, <span class="Special">\</span>
+ <span class="Keyword">long</span>,
+
+<span class="Type">)]</span>
+  <span class="Function">long_flag</span> <span class="Identifier">verbose</span><span class="Operator">=</span><span class="String">"default"</span><span class="Operator">:</span>
+<span class="Number">    echo </span><span class="Delimiter">{{</span><span class="Identifier">verbose</span><span class="Delimiter">}}</span>
+
+  <span class="Statement">alias</span> <span class="Function">l</span> <span class="Operator">:=</span> <span class="Function">long_flag</span>
+
+<span class="Keyword">mod</span> <span class="Identifier">attr_colons</span><span class="Delimiter">::</span>
+  <span class="Type">[metadata</span><span class="Operator">:</span> <span class="String">'data'</span><span class="Type">]</span>
+  <span class="Function">with_meta</span><span class="Operator">:</span>
+<span class="Number">    echo meta</span>
+
+  <span class="Type">[</span> <span class="Special">\</span>
+  <span class="Type">doc</span><span class="Operator">:</span>
+    <span class="String">"Multi-line colon-style docstring"</span><span class="Operator">,</span>
+
+  <span class="Type">group</span><span class="Operator">:</span><span class="String">'another group'</span><span class="Type">]</span>
+  <span class="Function">multiline_colon_attrs</span><span class="Operator">:</span>
+<span class="Number">    echo multiline attrs</span>
+
+<span class="Keyword">mod</span> <span class="Identifier">settings_req</span><span class="Delimiter">::</span>
+  <span class="Statement">set</span> <span class="Keyword">guards</span>
+  <span class="Statement">set</span> <span class="Keyword">lazy</span> <span class="Operator">:=</span> <span class="Boolean">true</span>
+
+  <span class="Statement">eager</span> foo <span class="Operator">:=</span> <span class="Special">`echo 123`</span>
+
+  <span class="Function">guarded</span><span class="Operator">:</span>
+<span class="Number">    </span><span class="Special">?</span><span class="Number">exit 1</span>
