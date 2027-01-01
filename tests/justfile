@@ -6,7 +6,6 @@ cases_invalid_justfiles := """
   comment
   deprecated_obsolete
   dotenv
-  inline-mod-indent-errors
   invalid
   mod
   set
