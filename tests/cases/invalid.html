@@ -151,3 +151,10 @@ not_a_recipe_start
 <span class="Keyword">mod</span> <span class="Identifier">mixed-only-in-recipe-body</span><span class="Delimiter">::</span>
   <span class="Function">recipe</span><span class="Operator">:</span>
 <span class="Number">  </span><span class="Error">&Tab;</span><span class="Number">echo module is fine but recipe body is not</span>
+
+
+<span class="Keyword">mod</span> <span class="Identifier">bad_recipe_decl</span><span class="Delimiter">::</span>
+  <span class="Function">foo</span>::bar::baz<span class="Operator">:</span>
+<span class="Number">    echo recipe names are not module namepaths</span>
+  <span class="Function">foo</span> <span class="Identifier">bar</span>::baz::bax<span class="Operator">:</span>
+<span class="Number">    echo recipe parameters are not module namepaths</span>

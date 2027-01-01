@@ -197,7 +197,7 @@ syn match justRecipeNoDeps '\v:%(\s|\\\n)*\n|:#@=|:%(\s|\\\n)+#@='
    \ transparent contained
    \ contains=justRecipeColon
    \ nextgroup=justPreBodyComment,@justBodies
-syn region justRecipeDeps start="\v:%(\s|\\\n)*%([a-zA-Z_(*]|\&\&)" skip='\\\n' end="\v#@=|\\@1<!\n"
+syn region justRecipeDeps start="\v:@1<!:%(\s|\\\n)*%([a-zA-Z_(*]|\&\&)" skip='\\\n' end="\v#@=|\\@1<!\n"
    \ transparent contained
    \ contains=justNamepath,justRecipeColon,justRecipeSubsequentDeps,justRecipeParamDep,justRecipeListDepIter
    \ nextgroup=justPreBodyComment,@justBodies

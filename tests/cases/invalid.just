@@ -151,3 +151,10 @@ mod mixed::
 mod mixed-only-in-recipe-body::
   recipe:
   	echo module is fine but recipe body is not
+
+
+mod bad_recipe_decl::
+  foo::bar::baz:
+    echo recipe names are not module namepaths
+  foo bar::baz::bax:
+    echo recipe parameters are not module namepaths
