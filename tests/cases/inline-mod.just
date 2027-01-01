@@ -235,6 +235,12 @@ param)
 
   alias l := long_flag
 
+  foo2: (cont_param
+ 'Fooo'
+      'Bazz')
+  after_foo2:
+    echo after foo2
+
 mod attr_colons::
   [metadata: 'data']
   with_meta:

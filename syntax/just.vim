@@ -112,12 +112,12 @@ syn region justListInInterp
 syn match justRecipeAt "\V@" contained
 syn match justRecipeColon ":" contained
 
-syn match justRecipeAttributesPre '\v^%(\\\n)@3<!\s*\[@='
+syn match justRecipeAttributes '\v^%(\\\n)@3<!\s*\[@='
    \ transparent
    \ contains=justIndentError
-   \ nextgroup=justRecipeAttributes
+   \ nextgroup=justRecipeAttributesBlock
 
-syn region justRecipeAttributes
+syn region justRecipeAttributesBlock
    \ contained
    \ matchgroup=justRecipeAttr start='\V[' end='\V]'
    \ contains=justRecipeAttr,justRecipeAttrSep,justRecipeAttrArgsGeneric,justRecipeAttrArgError,justRecipeAttrValueShort,justArgRecipeAttrName
@@ -145,13 +145,20 @@ syn region justArgRecipeAttrArgs matchgroup=justRecipeAttr start='\V(' end='\V)'
    \ contains=@justStringLiterals,justRecipeAttrKeywordArg,justArgRecipeAttrKeywords
 
 syn match justConditional '\v\k@1<!%(if|else%(%(\s|\\\n)+if)?)\k@!'
-syn region justConditionalBraces start="\v\{\{@!" end="\v\}@=" transparent contains=@justExpr
+syn region justConditionalBraces start="\v\{\{@!" end="\v\}" transparent contains=@justExpr
 syn region justConditionalBracesInInterp start="\v\{\{@!" end="\V}" transparent contained contains=@justExprInInterp
 
-syn region justRecipeDef
+syn region justRecipeDecl
+   \ start="\v^%(\\\n)@3<!\@?\h\k*%(%(\s|\\\n)+%([+*$]+%(\s|\\\n)*)*\h|%(\s|\\\n)*%(:\=@!)@=)"
+   \ end="\v%(:\=@!)@=|$"
+   \ contains=justRecipeName,justParameter
+   \ nextgroup=justRecipeNoDeps,justRecipeDeps
+
+syn region justRecipeDefInInlineModule
    \ start="\v^%(\\\n)@3<!\z(\s*)\@?\h\k*%(%(\s|\\\n)+%([+*$]+%(\s|\\\n)*)*\h|%(\s|\\\n)*%(:\=@!)@=)"
-   \ skip='\n\s*\n'
-   \ end="\v^%(\\\n)@3<!%(%(\z1@!|\z1\S))@="
+   \ skip='^\s*\n'
+   \ end="\v^%(\\\n)@3<!%(\z1@!|\z1\S)@="
+   \ contained
    \ contains=justRecipeName,justParameter,justRecipeNoDeps,justRecipeDeps,justComment
 
 syn match justParameter "\v%(\s|\\\n)@3<=%(%([*+]%(\s|\\\n)*)?%(\$%(\s|\\\n)*)?|\$%(\s|\\\n)*[*+]%(\s|\\\n)*)\h\k*"
@@ -255,7 +262,7 @@ syn match justLineContinuation "\\$"
    \ containedin=ALLBUT,justComment,justCommentInBody,justShebang,@justRawStrings,justRecipeAttrArgError,justShellExpandRawDefaultValue
 
 syn region justBody
-   \ start=/\v^\z( +|\t+)%(#!)@!\S/
+   \ start=/\v^\z(\s+)%(#!)@!\S/
    \ skip='\v\\\n|\n\s*$'
    \ end="\v\n\z1@!|%(^\S)@2<=\_.@="
    \ contains=justInterpolation,@justOtherCurlyBraces,justLineLeadingSymbol,justCommentInBody,justStringInsideBody,justIndentError
@@ -272,7 +279,15 @@ syn cluster justBodies contains=justBody,justShebangBody
 
 syn match justInlineModDecl '\v^%(\\\n)@3<!\s*mod%(\s|\\\n)+\h\k*%(\s|\\\n)*::%(%(\s|\\\n)*#.*$)?%(\_s|\\\n)*\n'
    \ contains=justModStatement,justName,justInlineModColonColon,justComment,justIndentError
+   \ nextgroup=justInlineModBody
 syn match justInlineModColonColon '\V::' contained
+
+syn region justInlineModBody
+   \ start=/\v^\z(\s+)\S/
+   \ skip='^\s*\n'
+   \ end="\v^%(\\\n)@3<!\z1@!"
+   \ contains=@justExpr,justRecipeDefInInlineModule,justRecipeAttributes,justAssignment,justSpecialAssignment,justStringSet,justBooleanSet,justShellSet,justAliasDecl,justUnexportStatement,justInlineMOdDecl,justImportStatement,justModule
+   \ contained
 
 syn match justIndentError '\v^%(\\\n)@3<!%( +\zs\t|\t+\zs )\s*\S@='
 syn match justShebangIndentError '\v^ +\zs\t\s*\S@='

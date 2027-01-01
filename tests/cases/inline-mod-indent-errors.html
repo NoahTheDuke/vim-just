@@ -6,13 +6,13 @@
 &Tab;<span class="Error">  </span><span class="Statement">unexport</span> FOO
 &Tab;<span class="Error">  </span><span class="Type">[no-cd]</span>
 &Tab;<span class="Error">  </span><span class="Function">recipe-start</span><span class="Operator">:</span>
-&Tab;<span class="Error">  &Tab;</span><span class="Function">echo</span> <span class="Identifier">body</span>
+<span class="Number">&Tab;</span><span class="Error">  &Tab;</span><span class="Number">echo body</span>
 
 <span class="Keyword">mod</span> <span class="Identifier">spaces_then_tabs</span><span class="Delimiter">::</span>
   <span class="Error">&Tab;</span><span class="Statement">eager</span> foo <span class="Operator">:=</span> <span class="String">'dsa'</span>
 
   <span class="Error">&Tab;</span><span class="Special">@</span><span class="Function">recipe-start</span><span class="Operator">:</span>
-  <span class="Error">&Tab;  </span><span class="Function">echo</span> <span class="Identifier">NOT</span> <span class="Identifier">valid</span> <span class="Identifier">recipe</span> <span class="Identifier">body</span>..
+<span class="Number">  </span><span class="Error">&Tab;  </span><span class="Number">echo NOT valid recipe body..</span>
 
   <span class="Error">&Tab;</span><span class="Include">import</span><span class="Conditional">?</span> <span class="String">'foo.just'</span>
   <span class="Error">&Tab;</span><span class="Keyword">mod</span> <span class="Identifier">foo</span>
@@ -24,4 +24,4 @@
 
 <span class="Keyword">mod</span> <span class="Identifier">mixed-only-in-recipe-body</span><span class="Delimiter">::</span>
   <span class="Function">recipe</span><span class="Operator">:</span>
-  <span class="Error">&Tab;</span><span class="Function">echo</span> <span class="Identifier">module</span> <span class="Identifier">is</span> <span class="Identifier">fine</span> <span class="Identifier">but</span> <span class="Identifier">recipe</span> <span class="Identifier">body</span> <span class="Identifier">is</span> <span class="Identifier">not</span>
+<span class="Number">  </span><span class="Error">&Tab;</span><span class="Number">echo module is fine but recipe body is not</span>
