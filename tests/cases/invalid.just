@@ -135,7 +135,10 @@ mod tabs_then_spaces::
 	  	echo body
 
 mod spaces_then_tabs::
-  	eager foo := 'dsa'
+  	eager foo := 'a' + \
+ 's' + \
+	 'd' + \
+ 	   'f'
 
   	@recipe-start:
   	  echo NOT valid recipe body..
