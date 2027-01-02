@@ -2,7 +2,7 @@
 " Language:    Justfile
 " Maintainer:  Naomi Bogart <noah.bogart@hey.com>
 " URL:         https://github.com/NoahTheDuke/vim-just.git
-" Last Change: 2026 Dec 20
+" Last Change: 2027 Jan 02
 
 " Only load this indent file when no other was loaded yet.
 if exists("b:did_indent")
