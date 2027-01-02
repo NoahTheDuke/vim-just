@@ -2,7 +2,7 @@
 " Language:    Justfile
 " Maintainer:  Naomi Bogart <noah.bogart@hey.com>
 " URL:         https://github.com/NoahTheDuke/vim-just.git
-" Last Change: 2026 Dec 20
+" Last Change: 2027 Jan 02
 
 " Only load this indent file when no other was loaded yet.
 if exists("b:did_indent")
@@ -11,7 +11,7 @@ endif
 let b:did_indent = 1
 
 setlocal indentexpr=GetJustfileIndent()
-setlocal indentkeys=0},0),!^F,o,O,0=''',0=\"\"\"
+setlocal indentkeys=0},0),!^F,o,O,0=''',0=\"\"\",0=```
 
 let b:undo_indent = "setlocal indentexpr< indentkeys<"
 
@@ -27,11 +27,11 @@ function GetJustfileIndent()
   let prev_line = getline(v:lnum - 1)
   let last_indent = indent(v:lnum - 1)
 
-  if getline(v:lnum) =~ "\\v^\\s+%([})]|'''$|\"\"\"$)"
+  if getline(v:lnum) =~ "\\v^\\s+%([})]|'''$|\"\"\"$|```$)"
     return last_indent - shiftwidth()
   elseif prev_line =~ '\V#'
     return last_indent
-  elseif prev_line =~ "\\v%([:{(]|^.*\\S.*%([^']'''|[^\"]\"\"\"))\\s*$"
+  elseif prev_line =~ "\\v%([:{(]|^.*\\S.*%([^']'''|[^\"]\"\"\"|[^`]```))\\s*$"
     return last_indent + shiftwidth()
   elseif prev_line =~ '\\$'
     if v:lnum == 2 || getline(v:lnum - 2) !~ '\\$'
